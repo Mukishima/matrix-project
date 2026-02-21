@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Матрицы: цифровой язык реальности</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <section class="cover">
+        <div class="container">
+            <h1 class="title">Матрицы<span class="accent">:</span><br>цифровой язык реальности</h1>
+            <p class="subtitle">Интерактивный проект-исследование</p>
+            <div class="author">
+                <p>Прокопьев Максим</p>
+                <p>10 класс</p>
+            </div>
+            <a href="#demos" class="btn">Исследовать →</a>
+        </div>
+    </section>
+
+    <section id="demos" class="demos">
+        <div class="container">
+            <h2>Матрицы в действии</h2>
+            
+            <div class="demo-card">
+                <h3>1. Изображение = Матрица</h3>
+                <p>Любая картинка — это просто таблица чисел. Кликай по пикселям и смотри, как меняется матрица.</p>
+                <div class="demo-area" id="pixel-demo"></div>
+                <button onclick="resetPixels()" class="btn-small">Сбросить</button>
+            </div>
+
+            <div class="demo-card">
+                <h3>2. Экономические расчёты</h3>
+                <p>Матрицы умножаются — получается общая стоимость производства.</p>
+                <div class="demo-area" id="economy-demo"></div>
+            </div>
+
+            <div class="demo-card">
+                <h3>3. Шифрование матрицами</h3>
+                <p>Секретное сообщение умножается на ключ-матрицу и превращается в шифр.</p>
+                <div class="demo-area" id="crypto-demo"></div>
+            </div>
+
+            <div class="demo-card">
+                <h3>4. Как работает этот сайт</h3>
+                <p>Сам сайт — пример применения матриц: сетка CSS, трансформации, данные в JavaScript.</p>
+                <div class="tech-list">
+                    <div class="tech-item">HTML (структура)</div>
+                    <div class="tech-item">CSS (матричные трансформации)</div>
+                    <div class="tech-item">JavaScript (матрицы в коде)</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>Годовой проект по математике. 2026</p>
+            <p>Сайт создан с использованием матриц в веб-разработке</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
