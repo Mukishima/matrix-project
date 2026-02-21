@@ -133,4 +133,5 @@ window.addEventListener('DOMContentLoaded', function() {
     createPixelGrid();
     initEconomyDemo();
     initCryptoDemo();
+
 });
