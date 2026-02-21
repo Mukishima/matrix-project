@@ -1,5 +1,5 @@
 // ================== ДЕМО 1: ПИКСЕЛЬНЫЙ РЕДАКТОР ==================
-const GRID_SIZE = 10;
+const GRID_SIZE = 5;
 let pixelMatrix = [];
 
 function createPixelGrid() {
@@ -135,3 +135,4 @@ window.addEventListener('DOMContentLoaded', function() {
     initCryptoDemo();
 
 });
+
