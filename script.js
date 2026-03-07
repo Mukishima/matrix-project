@@ -45,14 +45,15 @@ function togglePixel(event) {
 }
 
 function updateMatrixView() {
-    let matrixText = 'Матрица 10x10:\n[\n';
+    let matrixText = 'Матрица ' + GRID_SIZE + 'x' + GRID_SIZE + ':\n';
     
     for (let row = 0; row < GRID_SIZE; row++) {
-        matrixText += '  [' + pixelMatrix[row].join(', ') + ']';
-        if (row < GRID_SIZE - 1) matrixText += ',';
+        for (let col = 0; col < GRID_SIZE; col++) {
+            matrixText += pixelMatrix[row][col];
+            if (col < GRID_SIZE - 1) matrixText += '  ';
+        }
         matrixText += '\n';
     }
-    matrixText += ']';
     
     let matrixDiv = document.getElementById('matrix-view');
     if (!matrixDiv) {
@@ -101,18 +102,34 @@ function encryptMessage() {
     const messageInput = document.getElementById('message');
     if (!messageInput) return;
     
-    const message = messageInput.value.toUpperCase();
+    let message = messageInput.value.toUpperCase().trim();
+    if (message === '') message = 'АБВ';
+    
     const keyMatrix = [[1, 2], [3, 4]];
     
+    // Преобразуем буквы в числа
     let numbers = [];
     for (let char of message) {
-        if (char >= 'A' && char <= 'Z') {
-            numbers.push(char.charCodeAt(0) - 64);
+        let code = char.charCodeAt(0);
+        
+        // Русские буквы (А=1040, Я=1071)
+        if (code >= 1040 && code <= 1071) {
+            numbers.push(code - 1039);
         }
+        // Английские буквы (A=65, Z=90)
+        else if (code >= 65 && code <= 90) {
+            numbers.push(code - 64);
+        }
+    }
+    
+    if (numbers.length === 0) {
+        numbers = [1, 2, 3];
+        message = "АБВ";
     }
     
     if (numbers.length % 2 !== 0) numbers.push(0);
     
+    // Шифрование
     let encrypted = [];
     for (let i = 0; i < numbers.length; i += 2) {
         const a = numbers[i];
@@ -121,9 +138,13 @@ function encryptMessage() {
         encrypted.push(keyMatrix[1][0] * a + keyMatrix[1][1] * b);
     }
     
+    // ПОКАЗЫВАЕМ РЕЗУЛЬТАТ
     const resultDiv = document.getElementById('crypto-result');
     if (resultDiv) {
-        resultDiv.innerHTML = '<strong>Исходное:</strong> ' + message + ' → ' + numbers.join(', ') + '<br><strong>Ключ-матрица:</strong> [[' + keyMatrix[0][0] + ', ' + keyMatrix[0][1] + '], [' + keyMatrix[1][0] + ', ' + keyMatrix[1][1] + ']]<br><strong>Шифр:</strong> [' + encrypted.join(', ') + ']';
+        resultDiv.innerHTML = 
+            '<strong>Исходное:</strong> ' + message + ' → [' + numbers.join(', ') + ']<br>' +
+            '<strong>Ключ-матрица:</strong> [[' + keyMatrix[0][0] + ', ' + keyMatrix[0][1] + '], [' + keyMatrix[1][0] + ', ' + keyMatrix[1][1] + ']]<br>' +
+            '<strong>Шифр:</strong> [' + encrypted.join(', ') + ']';
     }
 }
 
@@ -133,6 +154,5 @@ window.addEventListener('DOMContentLoaded', function() {
     createPixelGrid();
     initEconomyDemo();
     initCryptoDemo();
-
 });
 
