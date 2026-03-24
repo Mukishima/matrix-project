@@ -478,3 +478,152 @@ footer p {
 .formula-result span {
     color: #00d9ff;
 }
+/* ===== СТИЛИ ДЛЯ БЛОКА ШИФРОВАНИЯ ===== */
+.crypto-demo {
+    width: 100%;
+    padding: 15px;
+    background: rgba(10, 10, 20, 0.6);
+    border-radius: 15px;
+    backdrop-filter: blur(5px);
+}
+
+.crypto-demo h4 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #00d9ff;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-shadow: 0 0 10px rgba(0, 217, 255, 0.5);
+}
+
+.crypto-demo input[type="text"] {
+    width: 100%;
+    max-width: 300px;
+    padding: 15px 20px;
+    background: rgba(0, 0, 0, 0.5);
+    border: 2px solid #00d9ff;
+    border-radius: 10px;
+    font-family: 'Roboto Mono', monospace;
+    font-size: 1.2rem;
+    color: #00ff88;
+    margin-bottom: 15px;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 15px rgba(0, 217, 255, 0.2);
+}
+
+.crypto-demo input[type="text"]:focus {
+    outline: none;
+    border-color: #00ff88;
+    box-shadow: 0 0 25px #00d9ff;
+    background: rgba(0, 0, 0, 0.8);
+}
+
+.crypto-demo input[type="text"]::placeholder {
+    color: #4a4a6a;
+    font-size: 1rem;
+}
+
+.crypto-demo .btn-small {
+    display: inline-block;
+    margin: 10px 0 20px 0;
+}
+
+#crypto-result {
+    margin-top: 20px;
+    padding: 20px;
+    background: linear-gradient(145deg, #0a0a1a, #111122);
+    border-radius: 12px;
+    border: 1px solid #00d9ff;
+    font-family: 'Roboto Mono', monospace;
+    font-size: 1rem;
+    color: #00ff88;
+    line-height: 1.6;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+}
+
+#crypto-result strong {
+    color: #00d9ff;
+    font-weight: 600;
+}
+/* ===== СТИЛИ ДЛЯ ЭКОНОМИЧЕСКОГО КАЛЬКУЛЯТОРА ===== */
+.economy-calc {
+    width: 100%;
+    padding: 15px;
+    background: rgba(10, 10, 20, 0.6);
+    border-radius: 15px;
+    backdrop-filter: blur(5px);
+}
+
+.economy-calc h4 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #00d9ff;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-shadow: 0 0 10px rgba(0, 217, 255, 0.5);
+}
+
+.economy-calc .input-group {
+    display: flex;
+    gap: 20px;
+    margin: 15px 0;
+    flex-wrap: wrap;
+}
+
+.economy-calc label {
+    flex: 1;
+    min-width: 200px;
+    font-family: 'Montserrat', sans-serif;
+    color: #aaa;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.economy-calc input[type="number"] {
+    width: 100%;
+    padding: 12px 15px;
+    background: rgba(0, 0, 0, 0.5);
+    border: 2px solid #00d9ff;
+    border-radius: 10px;
+    font-family: 'Roboto Mono', monospace;
+    font-size: 1.1rem;
+    color: #00ff88;
+    margin-top: 5px;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 15px rgba(0, 217, 255, 0.2);
+}
+
+.economy-calc input[type="number"]:focus {
+    outline: none;
+    border-color: #00ff88;
+    box-shadow: 0 0 25px #00d9ff;
+    background: rgba(0, 0, 0, 0.8);
+}
+
+.economy-calc .btn-small {
+    display: inline-block;
+    margin: 20px 0 10px 0;
+}
+
+#result {
+    margin-top: 20px;
+    padding: 20px;
+    background: linear-gradient(145deg, #0a0a1a, #111122);
+    border-radius: 12px;
+    border: 1px solid #00d9ff;
+    font-family: 'Roboto Mono', monospace;
+    font-size: 1rem;
+    color: #00ff88;
+    line-height: 1.8;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+}
+
+#result strong {
+    color: #00d9ff;
+    font-weight: 600;
+}

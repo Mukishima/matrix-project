@@ -75,7 +75,6 @@ function initEconomyDemo() {
     
     container.innerHTML = '<div class="economy-calc"><h4>Расчет затрат производства</h4><div class="input-group"><label>Стулья (шт): <input type="number" id="chairs" value="20"></label><label>Столы (шт): <input type="number" id="tables" value="10"></label></div><div class="input-group"><label>Дерево на стул (кг): <input type="number" id="wood-chair" value="5"></label><label>Дерево на стол (кг): <input type="number" id="wood-table" value="10"></label></div><button onclick="calculateCost()" class="btn-small">Рассчитать</button><div id="result" class="result"></div></div>';
 }
-
 function calculateCost() {
     const chairs = parseInt(document.getElementById('chairs').value) || 0;
     const tables = parseInt(document.getElementById('tables').value) || 0;
@@ -101,18 +100,37 @@ function encryptMessage() {
     const messageInput = document.getElementById('message');
     if (!messageInput) return;
     
-    const message = messageInput.value.toUpperCase();
+    let message = messageInput.value.toUpperCase().trim();
+    if (message === '') message = 'АБВ'; // Значение по умолчанию
+    
     const keyMatrix = [[1, 2], [3, 4]];
     
+    // Преобразуем буквы в числа (поддержка русского и английского)
     let numbers = [];
     for (let char of message) {
-        if (char >= 'A' && char <= 'Z') {
-            numbers.push(char.charCodeAt(0) - 64);
+        let code = char.charCodeAt(0);
+        
+        // Русские буквы (А=1040, Я=1071)
+        if (code >= 1040 && code <= 1071) {
+            numbers.push(code - 1039); // А=1, Б=2, ... Я=32
         }
+        // Английские буквы (A=65, Z=90)
+        else if (code >= 65 && code <= 90) {
+            numbers.push(code - 64); // A=1, B=2, ... Z=26
+        }
+        // Если не буква - пропускаем
     }
     
+    // Если ни одной буквы не нашли
+    if (numbers.length === 0) {
+        numbers = [1, 2, 3]; // А, Б, В для примера
+        message = "АБВ";
+    }
+    
+    // Если нечётное количество, добавляем 0
     if (numbers.length % 2 !== 0) numbers.push(0);
     
+    // Шифрование умножением на матрицу 2×2
     let encrypted = [];
     for (let i = 0; i < numbers.length; i += 2) {
         const a = numbers[i];
@@ -121,9 +139,16 @@ function encryptMessage() {
         encrypted.push(keyMatrix[1][0] * a + keyMatrix[1][1] * b);
     }
     
+    // Показываем результат
     const resultDiv = document.getElementById('crypto-result');
     if (resultDiv) {
-        resultDiv.innerHTML = '<strong>Исходное:</strong> ' + message + ' → ' + numbers.join(', ') + '<br><strong>Ключ-матрица:</strong> [[' + keyMatrix[0][0] + ', ' + keyMatrix[0][1] + '], [' + keyMatrix[1][0] + ', ' + keyMatrix[1][1] + ']]<br><strong>Шифр:</strong> [' + encrypted.join(', ') + ']';
+        resultDiv.innerHTML = `
+            <strong>Исходное:</strong> ${message} → [${numbers.join(', ')}]
+
+            <strong>Ключ-матрица:</strong> [[${keyMatrix[0][0]}, ${keyMatrix[0][1]}], [${keyMatrix[1][0]}, ${keyMatrix[1][1]}]]
+
+            <strong>Шифр:</strong> [${encrypted.join(', ')}]
+        `;
     }
 }
 
