@@ -23,11 +23,17 @@
             <h2>Матрицы в действии</h2>
             
             <div class="demo-card">
-                <h3>1. Изображение = Матрица</h3>
-                <p>Любая картинка — это просто таблица чисел. Кликай по пикселям и смотри, как меняется матрица.</p>
-                <div class="demo-area" id="pixel-demo"></div>
-                <button onclick="resetPixels()" class="btn-small">Сбросить</button>
-            </div>
+    <h3>1. Изображение = Матрица</h3>
+    <p>Любая картинка — это просто таблица чисел. Кликай по пикселям и смотри, как меняется матрица.</p>
+    
+    <div class="pixel-container">
+        <div id="pixel-demo" class="pixel-grid-wrapper"></div>
+    </div>
+    
+    <button onclick="resetPixels()" class="btn-small">Сбросить</button>
+    
+    <div id="matrix-view" class="matrix-view"></div>
+</div>
 
             <div class="demo-card">
                 <h3>2. Экономические расчёты</h3>
@@ -62,5 +68,4 @@
 
     <script src="script.js"></script>
 </body>
-
 </html>
